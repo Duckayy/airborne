@@ -1,13 +1,98 @@
 [gd_scene format=3 uid="uid://cj6mrrxffwao3"]
 
-[ext_resource type="PackedScene" uid="uid://bngbegk1f5iue" path="res://Player/Player.tscn" id="1_vrqqo"]
+[ext_resource type="Script" uid="uid://dpjw0vfujihny" path="res://Enemies V3 (Inheretence)/CloseRangeEnemiesV3/Enemey_RealV3.gd" id="1_k7xj0"]
+[ext_resource type="Script" uid="uid://bfbfabdu0rkwq" path="res://Player/playerV2.gd" id="1_wkxj4"]
 [ext_resource type="Script" uid="uid://4sk8qdawuu4v" path="res://Weapons/scripts/components/hitscan.gd" id="2_e68bl"]
+[ext_resource type="PackedScene" uid="uid://dfjrwdwwa8kc5" path="res://Weapons/scenes/MeleeHitbox.tscn" id="3_k7xj0"]
+[ext_resource type="AnimationLibrary" uid="uid://d0vrwyywm5b78" path="res://Animation/Libraries/WeaponAttacksWorld.res" id="4_x2517"]
+[ext_resource type="PackedScene" uid="uid://b2t2eydjcbi6l" path="res://Weapons/scenes/viewmodel.tscn" id="5_4inya"]
+[ext_resource type="PackedScene" uid="uid://8qewhu38evia" path="res://inventory/inventory.tscn" id="6_x8w5c"]
+[ext_resource type="PackedScene" uid="uid://dqqxh2o6fjvrh" path="res://Models/Rangerv2.glb" id="7_2pevp"]
+[ext_resource type="Script" uid="uid://c5p5oc5sc72fx" path="res://DebugMenu/debug_menu.gd" id="8_ofwe7"]
+[ext_resource type="Script" uid="uid://c4ng1dubces56" path="res://DebugMenu/debug_panel_player.gd" id="9_ceal5"]
+[ext_resource type="Script" uid="uid://bas4t35uiaa50" path="res://DebugMenu/debug_panel_spawn.gd" id="10_w16sh"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pyp5w"]
+radius = 0.35107422
+height = 2.0310059
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_51ri8"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_vrqqo"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q3lat"]
+radius = 0.3774414
+height = 2.0090332
+
+[sub_resource type="Animation" id="Animation_6ysni"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.36545807, -0.26108575, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vlldt"]
+_data = {
+&"RESET": SubResource("Animation_6ysni")
+}
+
 [node name="WeaponTesting" type="Node3D" unique_id=654630317]
+
+[node name="EnemiesV3" type="Node3D" parent="." unique_id=730054890 groups=["Enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7477913, 0.07316542, 0)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="EnemiesV3" unique_id=314726639]
+script = ExtResource("1_k7xj0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemiesV3/CharacterBody3D" unique_id=1113612187 groups=["Enemy"]]
+transform = Transform3D(1.24, 0, 0, 0, 1.24, 0, 0, 0, 1.24, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_pyp5w")
+
+[node name="Rangerv2" parent="EnemiesV3/CharacterBody3D" unique_id=1713960138 instance=ExtResource("7_2pevp")]
+transform = Transform3D(0.0155503005, 0, 0.99987906, 0, 1, 0, -0.99987906, 0, 0.0155503005, 0.004006803, -0.99407136, 1.0086656)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="EnemiesV3/CharacterBody3D" unique_id=243977881]
+
+[node name="AttackTimer" type="Timer" parent="EnemiesV3/CharacterBody3D" unique_id=2022850287]
+wait_time = 1.5
+one_shot = true
+
+[node name="HealthBarAnchor" type="Node3D" parent="EnemiesV3/CharacterBody3D" unique_id=550194655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="HealthBarViewport" type="SubViewport" parent="EnemiesV3/CharacterBody3D/HealthBarAnchor" unique_id=1410459971]
+transparent_bg = true
+size = Vector2i(600, 50)
+render_target_update_mode = 4
+
+[node name="HealthProgressBar" type="ProgressBar" parent="EnemiesV3/CharacterBody3D/HealthBarAnchor/HealthBarViewport" unique_id=353740045]
+offset_right = 600.0
+offset_bottom = 50.0
+value = 100.0
+
+[node name="HealthBarSprite" type="Sprite3D" parent="EnemiesV3/CharacterBody3D/HealthBarAnchor" unique_id=950545608]
+pixel_size = 0.005
+billboard = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=917321933 groups=["Enemy"]]
 transform = Transform3D(11.24, 0, 0, 0, 11.24, 0, 0, 0, 11.24, 0, -2.304862, 0)
@@ -20,8 +105,131 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1319380816]
 mesh = SubResource("PlaneMesh_vrqqo")
 
-[node name="PLAYER" parent="." unique_id=421517997 instance=ExtResource("1_vrqqo")]
+[node name="PLAYER" type="CharacterBody3D" parent="." unique_id=421517997 groups=["Player", "player"]]
+script = ExtResource("1_wkxj4")
 
-[node name="RayCast3D" type="RayCast3D" parent="PLAYER" unique_id=2038593760]
-transform = Transform3D(11.24, 0, 0, 0, 11.24, 0, 0, 0, 11.24, 0, -2.304862, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PLAYER" unique_id=543733144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0331229, 0)
+shape = SubResource("CapsuleShape3D_q3lat")
+
+[node name="Head" type="Node3D" parent="PLAYER" unique_id=865033745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0260494, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PLAYER/Head" unique_id=946532365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5509467, -0.27941412)
+
+[node name="Marker3D" type="Marker3D" parent="PLAYER/Head/Camera3D" unique_id=620579984]
+
+[node name="MeleeHitbox" parent="PLAYER/Head/Camera3D" unique_id=302008554 groups=["player"] instance=ExtResource("3_k7xj0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3049998)
+
+[node name="WeaponHolder" type="Node3D" parent="PLAYER/Head/Camera3D" unique_id=1097903957 groups=["Player", "player"]]
+transform = Transform3D(0.9999999, 0, 0, 0, -4.371139e-08, 1.0000001, 0, -1, -4.3711392e-08, 0.36545807, -0.26108575, 0)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PLAYER/Head/Camera3D/WeaponHolder" unique_id=433821552]
+libraries/ = SubResource("AnimationLibrary_vlldt")
+libraries/WeaponAttacksWorld = ExtResource("4_x2517")
+
+[node name="RayCast3D" type="RayCast3D" parent="PLAYER/Head/Camera3D" unique_id=914346065]
 script = ExtResource("2_e68bl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PLAYER" unique_id=1524351219]
+
+[node name="StaminaBar" type="ProgressBar" parent="PLAYER/CanvasLayer" unique_id=616705718]
+offset_left = 13.0
+offset_top = 46.0
+offset_right = 215.0
+offset_bottom = 73.0
+value = 100.0
+metadata/_edit_use_anchors_ = true
+
+[node name="HUD" type="CanvasLayer" parent="PLAYER" unique_id=1970272350]
+
+[node name="Viewmodel" parent="PLAYER/HUD" unique_id=1912451902 instance=ExtResource("5_4inya")]
+offset_left = -29.0
+offset_top = 4.0
+offset_right = 1164.0
+offset_bottom = 660.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HPBar" type="ProgressBar" parent="PLAYER/HUD" unique_id=1188699423]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -633.0
+offset_right = 570.0
+offset_bottom = -606.0
+grow_vertical = 0
+
+[node name="HPLabel" type="Label" parent="PLAYER/HUD/HPBar" unique_id=1140272104]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathScreen" type="Control" parent="PLAYER/HUD" unique_id=476535539]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DeathLabel" type="Label" parent="PLAYER/HUD/DeathScreen" unique_id=1769644823]
+modulate = Color(1, 1, 1, 0.78431374)
+layout_mode = 0
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_font_sizes/font_size = 72
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitButton" type="Button" parent="PLAYER/HUD/DeathScreen" unique_id=2086717552]
+process_mode = 3
+layout_mode = 0
+offset_left = 507.0
+offset_top = 423.0
+offset_right = 675.0
+offset_bottom = 500.0
+theme_override_font_sizes/font_size = 30
+text = "QUIT"
+
+[node name="RestartButton" type="Button" parent="PLAYER/HUD/DeathScreen" unique_id=235352377]
+process_mode = 3
+layout_mode = 0
+offset_left = 507.0
+offset_top = 520.0
+offset_right = 675.0
+offset_bottom = 581.0
+theme_override_font_sizes/font_size = 30
+text = "RESTART"
+
+[node name="Inventory" parent="PLAYER/HUD" unique_id=518256483 instance=ExtResource("6_x8w5c")]
+
+[node name="Rangerv2" parent="PLAYER" unique_id=1335684350 instance=ExtResource("7_2pevp")]
+transform = Transform3D(0.0155503005, 0, 0.99987906, 0, 1, 0, -0.99987906, 0, 0.0155503005, -0.020346105, 0.056899607, 1.0086656)
+visible = false
+
+[node name="ThirdPersonPivot" type="Node3D" parent="PLAYER" unique_id=502752551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="PLAYER/ThirdPersonPivot" unique_id=2011120114]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 4)
+
+[node name="DebugMenu" type="CanvasLayer" parent="PLAYER" unique_id=563456027]
+layer = 20
+script = ExtResource("8_ofwe7")
+
+[node name="PlayerDebugPanel" type="Node" parent="PLAYER/DebugMenu" unique_id=202751546]
+script = ExtResource("9_ceal5")
+
+[node name="SpawnDebugPanel" type="Node" parent="PLAYER/DebugMenu" unique_id=1070367995]
+script = ExtResource("10_w16sh")

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dfjrwdwwa8kc5" path="res://Weapons/scenes/MeleeHitbox.tscn" id="2_vlldt"]
 [ext_resource type="AnimationLibrary" uid="uid://d0vrwyywm5b78" path="res://Animation/Libraries/WeaponAttacksWorld.res" id="3_8g4oa"]
 [ext_resource type="PackedScene" uid="uid://dqqxh2o6fjvrh" path="res://Models/Rangerv2.glb" id="3_tok1r"]
-[ext_resource type="Script" uid="uid://4sk8qdawuu4v" path="res://Weapons/scripts/components/hitscan.gd" id="4_0j2ni"]
 [ext_resource type="Script" uid="uid://c5p5oc5sc72fx" path="res://DebugMenu/debug_menu.gd" id="4_6ysni"]
 [ext_resource type="Script" uid="uid://c4ng1dubces56" path="res://DebugMenu/debug_panel_player.gd" id="5_vlldt"]
 [ext_resource type="Script" uid="uid://bas4t35uiaa50" path="res://DebugMenu/debug_panel_spawn.gd" id="6_s1rgi"]
@@ -70,10 +69,6 @@ visible = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/WeaponHolder" unique_id=433821552]
 libraries/ = SubResource("AnimationLibrary_vlldt")
 libraries/WeaponAttacksWorld = ExtResource("3_8g4oa")
-
-[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1743251067 groups=["Player"]]
-collision_mask = 2
-script = ExtResource("4_0j2ni")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1524351219]
 

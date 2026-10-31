@@ -3,13 +3,15 @@ extends RayCast3D
 
 signal hit(collider: Object, point: Vector3)
 signal missed
+
+@export var weapon_range: float = 100.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	target_position = Vector3(0, 0, -weapon_range)
 	pass # Replace with function body.
 
 func _process(_delta: float) -> void:
 	shoot()
-	pass
 
 func shoot() -> void:
 	force_raycast_update()
