@@ -18,6 +18,7 @@ func setup(data) -> void:
 	var mesh_instance = mesh_scene.instantiate()
 	$Model.add_child(mesh_instance)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func fire() -> bool:
 	if not cooldown.try_start():
 		return false
