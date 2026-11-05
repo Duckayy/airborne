@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dpjw0vfujihny" path="res://Enemies V3 (Inheretence)/CloseRangeEnemiesV3/Enemey_RealV3.gd" id="1_k7xj0"]
 [ext_resource type="Script" uid="uid://bfbfabdu0rkwq" path="res://Player/playerV2.gd" id="1_wkxj4"]
-[ext_resource type="Script" uid="uid://4sk8qdawuu4v" path="res://Weapons/scripts/components/hitscan.gd" id="2_e68bl"]
 [ext_resource type="PackedScene" uid="uid://dfjrwdwwa8kc5" path="res://Weapons/scenes/MeleeHitbox.tscn" id="3_k7xj0"]
 [ext_resource type="AnimationLibrary" uid="uid://d0vrwyywm5b78" path="res://Animation/Libraries/WeaponAttacksWorld.res" id="4_x2517"]
 [ext_resource type="PackedScene" uid="uid://b2t2eydjcbi6l" path="res://Weapons/scenes/viewmodel.tscn" id="5_4inya"]
@@ -62,6 +61,7 @@ _data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7477913, 0.07316542, 0)
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="EnemiesV3" unique_id=314726639]
+collision_layer = 2
 script = ExtResource("1_k7xj0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemiesV3/CharacterBody3D" unique_id=1113612187 groups=["Enemy"]]
@@ -130,9 +130,6 @@ visible = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PLAYER/Head/Camera3D/WeaponHolder" unique_id=433821552]
 libraries/ = SubResource("AnimationLibrary_vlldt")
 libraries/WeaponAttacksWorld = ExtResource("4_x2517")
-
-[node name="RayCast3D" type="RayCast3D" parent="PLAYER/Head/Camera3D" unique_id=914346065]
-script = ExtResource("2_e68bl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="PLAYER" unique_id=1524351219]
 

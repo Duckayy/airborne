@@ -14,6 +14,9 @@ func _process(_delta: float) -> void:
 	pass
 
 func shoot() -> void:
+	var cam := get_viewport().get_camera_3d()
+	global_basis = cam.global_basis
+	global_position = cam.global_position
 	force_raycast_update()
 	if is_colliding():
 		var target := get_collider()

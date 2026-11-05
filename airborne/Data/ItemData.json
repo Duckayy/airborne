@@ -21,7 +21,7 @@
 	},
 	"Gun": {
 		"ItemCategory": "Item",
-		"Damage": 20,
+		"Damage": 50,
 		"ItemSpeed": 0.5,
 		"StackSize": 1,
 		"Description": "RAH TAH TAH TAH",
