@@ -24,7 +24,6 @@ var recharge_timer = 0.0
 var health = max_health
 var is_dead = false
 var is_third_person = false
-var coints: int = 200
 
 
 @onready var head = $Head
@@ -41,6 +40,9 @@ var coints: int = 200
 
 
 func _ready():
+	ShopState.apply_to(self)
+	health = max_health
+	stamina = max_stamina
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	stamina_bar.max_value = max_stamina
 	stamina_bar.value = stamina
@@ -178,6 +180,12 @@ func take_damage(amount: float):
 	hp_label.text = str(int(health)) + " / " + str(int(max_health))
 	if health <= 0:
 		_die()
+
+func refresh_bars():
+	hp_bar.max_value = max_health
+	hp_bar.value = health
+	hp_label.text = str(int(health)) + " / " + str(int(max_health))
+	stamina_bar.max_value = max_stamina
 
 func _die():
 	if is_dead:

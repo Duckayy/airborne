@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfbfabdu0rkwq" path="res://Player/playerV2.gd" id="1_3qydi"]
 [ext_resource type="PackedScene" uid="uid://8qewhu38evia" path="res://inventory/inventory.tscn" id="2_tok1r"]
 [ext_resource type="PackedScene" uid="uid://dqqxh2o6fjvrh" path="res://Models/Rangerv2.glb" id="3_tok1r"]
+[ext_resource type="Script" uid="uid://l6f0lnnpgcqt" path="res://Player/coin_counter.gd" id="3_vlldt"]
 [ext_resource type="Script" uid="uid://c5p5oc5sc72fx" path="res://DebugMenu/debug_menu.gd" id="4_6ysni"]
 [ext_resource type="Script" uid="uid://c4ng1dubces56" path="res://DebugMenu/debug_panel_player.gd" id="5_vlldt"]
 [ext_resource type="Script" uid="uid://bas4t35uiaa50" path="res://DebugMenu/debug_panel_spawn.gd" id="6_s1rgi"]
@@ -93,6 +94,11 @@ theme_override_font_sizes/font_size = 30
 text = "RESTART"
 
 [node name="Inventory" parent="HUD" unique_id=518256483 instance=ExtResource("2_tok1r")]
+
+[node name="CoinCounter" type="Label" parent="HUD" unique_id=2007527713]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("3_vlldt")
 
 [node name="Rangerv2" parent="." unique_id=1335684350 instance=ExtResource("3_tok1r")]
 transform = Transform3D(0.0155503005, 0, 0.99987906, 0, 1, 0, -0.99987906, 0, 0.0155503005, -0.020346105, 0.056899607, 1.0086656)

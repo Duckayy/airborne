@@ -1,19 +1,15 @@
 extends StaticBody3D
 
 @export var npc_name = "Merchant"
-@export var starting_coins = 200
 
 var player_in_range = false
 var player: Node = null
 var shop_ui: Node = null
 var interact_label: Label3D = null
-var coins: int = 0
-var purchased_levels: Dictionary = {}
 
 @onready var interact_area = $InteractArea
 
 func _ready():
-	coins = starting_coins
 	interact_area.body_entered.connect(_on_body_entered)
 	interact_area.body_exited.connect(_on_body_exited)
 	_make_interact_label()
@@ -38,7 +34,7 @@ func _physics_process(_delta):
 		_close_shop()
 
 func _unhandled_input(event):
-	if event is InputEventKey and event.pressed:
+	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F:
 			if shop_ui != null:
 				_close_shop()
@@ -51,9 +47,10 @@ func _on_body_entered(body):
 
 func _on_body_exited(body):
 	if body.is_in_group("player"):
+		_close_shop()
 		player = null
 		player_in_range = false
-		_close_shop()
+		interact_label.visible = false
 
 func _open_shop():
 	if shop_ui != null:
@@ -69,14 +66,12 @@ func _open_shop():
 
 	shop_ui = load("res://NPCs/Trader NPC/shop_ui.gd").new()
 	canvas.add_child(shop_ui)
-	shop_ui.open(player, coins, purchased_levels)
+	shop_ui.open(player)
 	shop_ui.shop_closed.connect(_close_shop)
 
 func _close_shop():
 	if shop_ui == null:
 		return
-	coins = shop_ui.coins
-	purchased_levels = shop_ui.purchased_levels
 	if player:
 		player.set_process_unhandled_input(true)
 	var canvas = get_tree().current_scene.get_node_or_null("ShopCanvas")

@@ -3,8 +3,6 @@ extends CanvasLayer
 signal shop_closed
 
 var player: Node = null
-var coins: int=0
-var purchased_levels: Dictionary = {}
 
 var coin_label: Label = null
 var upgrade_list: VBoxContainer = null
@@ -119,10 +117,8 @@ func _build_ui():
 
 	_build_upgrades()
 
-func open(p: Node, current_coins: int, levels: Dictionary):
+func open(p: Node):
 	player = p
-	coins = current_coins
-	purchased_levels = levels
 	visible = true
 	_refresh()
 
@@ -134,7 +130,7 @@ func _unhandled_input(event):
 	if not visible:
 		return
 	if event is InputEventKey and event.pressed:
-		var exit_keys = [KEY_W, KEY_A, KEY_S, KEY_D, KEY_SPACE, KEY_F]
+		var exit_keys = [KEY_W, KEY_A, KEY_S, KEY_D, KEY_SPACE]
 		if event.keycode in exit_keys:
 			_close()
 
@@ -205,6 +201,7 @@ func _make_row(upgrade: Dictionary) -> Control:
 	var buy_btn = Button.new()
 	buy_btn.name = "BuyBtn"
 	buy_btn.custom_minimum_size = Vector2(105, 30)
+	buy_btn.focus_mode = Control.FOCUS_NONE
 	buy_btn.add_theme_font_size_override("font_size", 12)
 	buy_btn.add_theme_color_override("font_color", Color.WHITE)
 	right_box.add_child(buy_btn)
@@ -216,14 +213,14 @@ func _make_row(upgrade: Dictionary) -> Control:
 
 func _buy(upgrade: Dictionary):
 	var id = upgrade["id"]
-	var level = purchased_levels.get(id, 0)
+	var level = ShopState.levels.get(id, 0)
 
 	if level >= upgrade["max_level"]:
 		return
 
 	var cost = upgrade["cost"] + (level * int(upgrade["cost"] * 0.5))
 
-	if coins < cost:
+	if ShopState.coins < cost:
 		# Flash the button red briefly
 		var container = upgrade_list.get_node_or_null(id)
 		if container:
@@ -232,20 +229,14 @@ func _buy(upgrade: Dictionary):
 				_flash_red(btn)
 		return
 
-	coins -= cost
-	purchased_levels[id] = level + 1
+	ShopState.levels[id] = level + 1
+	ShopState.add_coins(-cost)
 
 	if player and player.get(upgrade["stat"]) != null:
 		player.set(upgrade["stat"], player.get(upgrade["stat"]) + upgrade["amount"])
-		# Also update max health/stamina values on the player bars
 		if upgrade["stat"] == "max_health":
-			player.health = min(player.health + upgrade["amount"], player.max_health)
-			if player.has_node("HUD/HPBar"):
-				player.get_node("HUD/HPBar").max_value = player.max_health
-				player.get_node("HUD/HPBar").value = player.health
-		if upgrade["stat"] == "max_stamina":
-			if player.has_node("CanvasLayer/StaminaBar"):
-				player.get_node("CanvasLayer/StaminaBar").max_value = player.max_stamina
+			player.health += upgrade["amount"]
+		player.refresh_bars()
 
 	_refresh()
 
@@ -279,11 +270,11 @@ func _flash_red(btn: Button):
 
 func _refresh():
 	if coin_label:
-		coin_label.text = "  Coins: " + str(coins)
+		coin_label.text = "  Coins: " + str(ShopState.coins)
 
 	for upgrade in ShopData.UPGRADES:
 		var id = upgrade["id"]
-		var level = purchased_levels.get(id, 0)
+		var level = ShopState.levels.get(id, 0)
 		var container = upgrade_list.get_node_or_null(id)
 		if container == null:
 			continue
@@ -309,7 +300,7 @@ func _refresh():
 				var cost = upgrade["cost"] + (level * int(upgrade["cost"] * 0.5))
 				buy_btn.text = str(cost) + " coins"
 				buy_btn.disabled = false
-				var can_afford = coins >= cost
+				var can_afford = ShopState.coins >= cost
 				var s = StyleBoxFlat.new()
 				s.bg_color = Color(0.15, 0.4, 0.2) if can_afford else Color(0.28, 0.12, 0.12)
 				s.corner_radius_top_left = 5

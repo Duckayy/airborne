@@ -9,6 +9,7 @@ signal player_entered_range
 @export var spawn_radius = 10.0
 @export var spawn_height = 0.5
 @export var player_trigger_range = 15.0
+@export var coin_reward = 20
 
 const ENEMY_SCENES = {
 	"melee": "res://Enemies V3 (Inheretence)/CloseRangeEnemiesV3/EnemiesV3.tscn",
@@ -57,6 +58,10 @@ func spawn_enemy(type: String, position: Vector3 = Vector3.ZERO) -> Node:
 	
 	active_enemies.append(enemy)
 	enemy.tree_exited.connect(_on_enemy_removed.bind(enemy))
+	for child in enemy.get_children():
+		if child is BaseEnemy:
+			child.died.connect(ShopState.add_coins.bind(coin_reward))
+			child.tree_exited.connect(enemy.queue_free)
 	emit_signal("enemy_spawned", enemy)
 	return enemy
 
@@ -98,7 +103,4 @@ func get_enemy_count() -> int:
 func _on_enemy_removed(enemy):
 	if active_enemies.has(enemy):
 		active_enemies.erase(enemy)
-	var local_player = get_tree().get_first_node_in_group("player")
-	if local_player and local_player.get("coins") != null:
-		local_player.coins += 20
 	emit_signal("enemy_died", enemy)
