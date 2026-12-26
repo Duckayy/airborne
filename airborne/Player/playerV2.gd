@@ -174,14 +174,17 @@ func _physics_process(delta):
 	move_and_slide()
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("Primary Attack"):
+	if Input.is_action_pressed("Primary Attack"):
 		attack()
 		
 func attack():
 	is_attacking = true
 	viewmodel.play_animation()
 	if equipped_weapon_instance:
-		perform_attack()
+		if equipped_weapon_instance.has_method("fire"):
+			equipped_weapon_instance.fire()
+		else:
+			perform_attack()
 	
 	#viewmodel_attack_animation.play("prototype_sword")
 	#timer.start(1.0)

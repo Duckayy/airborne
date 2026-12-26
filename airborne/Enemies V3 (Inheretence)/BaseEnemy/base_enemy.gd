@@ -27,6 +27,7 @@ func _ready():
 	_setup_health_bar()
 	_enemy_ready()
 	add_to_group("Enemy")
+	collision_layer = 3
 
 func _enemy_ready():
 	pass
