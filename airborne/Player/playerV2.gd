@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
+signal item_model(item_name)
 signal died
+
 
 @export var speed = 14.0
 @export var sprint_speed = 35.0
@@ -24,6 +26,10 @@ var recharge_timer = 0.0
 var health = max_health
 var is_dead = false
 var is_third_person = false
+var equipped_weapon = null
+var inventory_screen = false
+var is_attacking = false
+var equipped_weapon_instance: Node3D = null
 
 
 @onready var head = $Head
@@ -37,6 +43,9 @@ var is_third_person = false
 @onready var third_person_camera = $ThirdPersonPivot/ThirdPersonCamera
 @onready var third_person_pivot = $ThirdPersonPivot
 @onready var inventory = $HUD/Inventory
+@onready var viewmodel = $HUD/Viewmodel
+@onready var WeaponAnimation = $Head/Camera3D/WeaponHolder/AnimationPlayer
+@onready var melee_weapon_hitbox = $Head/Camera3D/MeleeHitbox
 
 
 func _ready():
@@ -71,17 +80,14 @@ func _ready():
 	stamina_bg.bg_color = Color(0.2, 0.2, 0.2, 1.0)
 	stamina_bar.add_theme_stylebox_override("background", stamina_bg)
 	stamina_bar.add_theme_color_override("font_color", Color.BLACK)
-	# Find all MeshInstance3D nodes inside the model and hide from layer 1
-	# Move player model to layer 2 only
-	for child in $Rangerv2.find_children("*", "MeshInstance3D", true):
-		child.set_layer_mask_value(1, false)
-		child.set_layer_mask_value(2, true)
 	
-	# First person camera ignores layer 2 only
-	$Head/Camera3D.set_cull_mask_value(2, false)
+	#Get inventory node
+	inventory.item_selected.connect(_on_item_selected)
+	inventory.inventory_menu.connect(_on_inventory_open)
 	
-	# Third person camera sees layer 2
-	$ThirdPersonPivot/ThirdPersonCamera.set_cull_mask_value(2, true)
+	#load viewmodels
+	inventory.update_selection()
+	
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -109,6 +115,7 @@ func _unhandled_input(event):
 			first_person_camera.current = true
 
 func _physics_process(delta):
+	
 	if is_dead:
 		return
 
@@ -169,6 +176,22 @@ func _physics_process(delta):
 
 	move_and_slide()
 
+func _process(_delta: float) -> void:
+	if Input.is_action_pressed("Primary Attack"):
+		attack()
+		
+func attack():
+	is_attacking = true
+	viewmodel.play_animation()
+	if equipped_weapon_instance:
+		if equipped_weapon_instance.has_method("fire"):
+			equipped_weapon_instance.fire()
+		else:
+			perform_attack()
+	
+	#viewmodel_attack_animation.play("prototype_sword")
+	#timer.start(1.0)
+	
 func take_damage(amount: float):
 	if is_dead:
 		return
@@ -204,4 +227,40 @@ func _on_restart():
 
 func _on_quit():
 	get_tree().quit()
+	
+func _on_item_selected(item_data):
+	if item_data:
+		equipped_weapon = item_data.item_name
+	else:
+		equipped_weapon = null
+	update_player_visuals(item_data)
+	item_model.emit(equipped_weapon)
+	print("Equiped Weapon: ", equipped_weapon)
+	
+func _on_inventory_open(open):
+	if open:
+		inventory_screen = true
+	else:
+		inventory_screen = false
+	
+func update_player_visuals(item_data):
+	if equipped_weapon_instance != null:
+		equipped_weapon_instance.queue_free()
+		equipped_weapon_instance = null
+	if item_data == null:
+		return
+	var static_data = JsonData.item_data[item_data.item_name]
+	var weapon_scene: PackedScene = load(static_data["WeaponScenePath"])
+	var weapon_instance = weapon_scene.instantiate()
+	$Head/Camera3D/WeaponHolder.add_child(weapon_instance)
+	weapon_instance.setup(static_data)
+	melee_weapon_hitbox.setup(static_data)
+	equipped_weapon_instance = weapon_instance
+	pass
+
+func on_timer_countdown():
+	is_attacking = false
+	
+func perform_attack() -> void:
+	WeaponAnimation.play("WeaponAttacksWorld/prototype_sword")
 	
