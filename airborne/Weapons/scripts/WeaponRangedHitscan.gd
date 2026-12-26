@@ -11,7 +11,7 @@ var timeSinceLastAttack: float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hitscan.hit.connect(_on_hitscan_hit)
-	pass # Replace with function body.
+	_ignore_wielder()
 
 func setup(data) -> void:
 	damage = data["Damage"]
@@ -32,4 +32,11 @@ func _on_hitscan_hit(collider: Object, _point: Vector3) -> void:
 	if collider.has_method("take_damage"):
 		collider.take_damage(damage)
 	
+func _ignore_wielder() -> void:
+	var node:= get_parent()
+	while node and not node is CollisionObject3D:
+		node = node.get_parent()
+	if node:
+		hitscan.add_exception(node)
+		
 	
