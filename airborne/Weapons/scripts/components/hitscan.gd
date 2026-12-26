@@ -21,8 +21,6 @@ func shoot() -> void:
 	if is_colliding():
 		var target := get_collider()
 		var target_point := get_collision_point()
-		print("Looking at: ", target.name)
-		print("Hit point: ", target_point)
 		hit.emit(target, target_point)
 	else:
 		missed.emit()

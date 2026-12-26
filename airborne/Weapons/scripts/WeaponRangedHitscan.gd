@@ -14,7 +14,6 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func setup(data) -> void:
-	print("SETUP on ", get_path(), " damage will be ", data["Damage"])
 	damage = data["Damage"]
 	attackSpeed = data["ItemSpeed"]
 	var mesh_scene: PackedScene = load(data["ModelPath"])
@@ -30,7 +29,6 @@ func fire() -> bool:
 	return true
 	
 func _on_hitscan_hit(collider: Object, _point: Vector3) -> void:
-	print("HIT handled by ", get_path(), " damage=", damage)
 	if collider.has_method("take_damage"):
 		collider.take_damage(damage)
 	

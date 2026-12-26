@@ -183,7 +183,6 @@ func attack():
 	if equipped_weapon_instance:
 		if equipped_weapon_instance.has_method("fire"):
 			equipped_weapon_instance.fire()
-			print("equipped_weapon_instance: Fire")
 		else:
 			perform_attack()
 	

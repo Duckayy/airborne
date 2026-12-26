@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://c46slfu8r4as6" path="res://Weapons/scripts/WeaponRangedHitscan.gd" id="1_u5rv6"]
 [ext_resource type="Script" uid="uid://4sk8qdawuu4v" path="res://Weapons/scripts/components/hitscan.gd" id="3_fs5px"]
 [ext_resource type="Script" uid="uid://dhvkbeicweuo3" path="res://Weapons/scripts/components/Cooldown.gd" id="3_psa1j"]
-[ext_resource type="Script" uid="uid://c5itao4jw4mul" path="res://Weapons/scenes/RangeHitscanInputTest.gd" id="5_0tdco"]
 
 [node name="RangeWeaponHitscan" type="Node3D" unique_id=1690812453 node_paths=PackedStringArray("cooldown", "hitscan")]
 script = ExtResource("1_u5rv6")
@@ -24,7 +23,3 @@ enabled = false
 target_position = Vector3(0, 0, -50)
 collision_mask = 2
 script = ExtResource("3_fs5px")
-
-[node name="Inputs" type="Node" parent="." unique_id=1529474372 node_paths=PackedStringArray("main")]
-script = ExtResource("5_0tdco")
-main = NodePath("..")
