@@ -13,8 +13,8 @@ const UPGRADES = [
 	},
 		{
 		"id": "sprint_boost",
-		"name": "",
-		"description": "",
+		"name": "Cleat Bottoms",
+		"description": "Increase sprint speed",
 		"cost": 75,
 		"stat": "sprint_speed",
 		"amount": 3.0,

@@ -10,6 +10,7 @@ var interact_label: Label3D = null
 @onready var interact_area = $InteractArea
 
 func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	interact_area.body_entered.connect(_on_body_entered)
 	interact_area.body_exited.connect(_on_body_exited)
 	_make_interact_label()
@@ -38,7 +39,7 @@ func _unhandled_input(event):
 		if event.keycode == KEY_F:
 			if shop_ui != null:
 				_close_shop()
-			elif player_in_range:
+			elif player_in_range and not get_tree().paused and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 				_open_shop()
 
 func _on_body_entered(body):
@@ -55,13 +56,13 @@ func _on_body_exited(body):
 func _open_shop():
 	if shop_ui != null:
 		return
-	if player:
-		player.set_process_unhandled_input(false)
+	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	var canvas = CanvasLayer.new()
 	canvas.name = "ShopCanvas"
 	canvas.layer = 15
+	canvas.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().current_scene.add_child(canvas)
 
 	shop_ui = load("res://NPCs/Trader NPC/shop_ui.gd").new()
@@ -72,8 +73,7 @@ func _open_shop():
 func _close_shop():
 	if shop_ui == null:
 		return
-	if player:
-		player.set_process_unhandled_input(true)
+	get_tree().paused = false
 	var canvas = get_tree().current_scene.get_node_or_null("ShopCanvas")
 	if canvas:
 		canvas.queue_free()
