@@ -1,0 +1,17 @@
+{
+	"Sword": {
+		"ItemCategory": "Weapon",
+		"ModelPath": "res://Assets/Weapons/Models/Swords.glb",
+		"UseAnimation": "res://Assets/Weapons/Animations/ItemUse/prototype_sword.res"
+	},
+	"Hammer": {
+		"ItemCategory": "Weapon",
+		"ModelPath": "res://Assets/Weapons/Models/Swords.glb",
+		"UseAnimation": "res://Assets/Weapons/Animations/ItemUse/prototype_sword.res"
+	},
+	"Gun": {
+		"ItemCategory": "Weapon",
+		"ModelPath": "res://Assets/Weapons/Models/gun.glb",
+		"UseAnimation": "res://Assets/Weapons/Animations/ItemUse/prototype_sword.res"
+	}
+}

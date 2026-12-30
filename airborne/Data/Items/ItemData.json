@@ -1,0 +1,32 @@
+{
+	"Sword": {
+		"ItemCategory": "Item",
+		"Damage": 40,
+		"ItemSpeed": 1,
+		"StackSize": 1,
+		"Description": "Pretty dull blade but still sharp enough to be of use.",
+		"ModelPath": "res://Assets/Weapons/Models/Swords.glb",
+		"WeaponScenePath": "res://Scenes/Weapons/MeleeHitbox.tscn",
+		"Hitbox": "MeleeStandard"
+	},
+	"Hammer": {
+		"ItemCategory": "Item",
+		"Damage": 50,
+		"ItemSpeed": 0.5,
+		"StackSize": 4,
+		"Description": "Looks like the blacksmith made the handle a little too short.",
+		"ModelPath": "res://Assets/Weapons/Models/Swords.glb",
+		"WeaponScenePath": "res://Scenes/Weapons/MeleeHitbox.tscn",
+		"Hitbox": "MeleeHammer"
+	},
+	"Gun": {
+		"ItemCategory": "Item",
+		"Damage": 50,
+		"ItemSpeed": 0.5,
+		"StackSize": 1,
+		"Description": "RAH TAH TAH TAH",
+		"ModelPath": "res://Assets/Weapons/Models/gun.glb",
+		"WeaponScenePath": "res://Scenes/Weapons/RangeWeaponHitscan.tscn",
+		"Hitbox": "MeleeHammer"
+	}
+}

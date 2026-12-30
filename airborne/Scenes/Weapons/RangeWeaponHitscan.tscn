@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cx0e37mgk2hg3"]
+
+[ext_resource type="PackedScene" uid="uid://bcvqu1jd04c8g" path="res://Assets/Weapons/Models/gun.glb" id="1_h5x46"]
+[ext_resource type="Script" uid="uid://c46slfu8r4as6" path="res://Scripts/Weapons/WeaponRangedHitscan.gd" id="1_u5rv6"]
+[ext_resource type="Script" uid="uid://4sk8qdawuu4v" path="res://Scripts/Weapons/Components/hitscan.gd" id="3_fs5px"]
+[ext_resource type="Script" uid="uid://dhvkbeicweuo3" path="res://Scripts/Weapons/Components/Cooldown.gd" id="3_psa1j"]
+
+[node name="RangeWeaponHitscan" type="Node3D" unique_id=1690812453 node_paths=PackedStringArray("cooldown", "hitscan")]
+script = ExtResource("1_u5rv6")
+cooldown = NodePath("Timer")
+hitscan = NodePath("RayCast3D")
+
+[node name="Model" parent="." unique_id=854514481 instance=ExtResource("1_h5x46")]
+transform = Transform3D(0.09, 7.963435e-06, 1.51691665e-05, -7.916981e-06, 0.08999958, -0.00027592902, -1.5193464e-05, 0.00027592768, 0.08999958, 0, 0, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=973601596]
+script = ExtResource("3_psa1j")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=494957551]
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=984183143]
+enabled = false
+target_position = Vector3(0, 0, -50)
+collision_mask = 3
+script = ExtResource("3_fs5px")
