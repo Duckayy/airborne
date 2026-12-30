@@ -14,7 +14,11 @@ func _ready():
 	layer = 20
 	_build_ui()
 	visible = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
+func _input(event):
+	if menu_visible and event is InputEventKey and event.keycode != KEY_F1:
+		get_viewport().set_input_as_handled()
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F1:
@@ -23,7 +27,7 @@ func _unhandled_input(event):
 			if menu_visible:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			else:
-				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
 			debug_state.emit(menu_visible)
 			
 
