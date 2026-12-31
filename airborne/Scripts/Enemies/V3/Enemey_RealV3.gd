@@ -1,7 +1,7 @@
 extends BaseEnemy
 
 @export var move_speed = 6.0
-@export var attack_range = 4.0
+@export var attack_range = 2
 
 @onready var attack_timer = $AttackTimer
 
@@ -62,6 +62,7 @@ func _chase():
 		look_at(look_target, Vector3.UP)
 
 func _melee_attack():
+	attack_started.emit("melee")
 	can_attack = false
 	attack_timer.start()
 	_do_attack()

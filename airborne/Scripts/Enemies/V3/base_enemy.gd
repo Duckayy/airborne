@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name BaseEnemy
 
 signal died
+signal attack_started(attack_name)
 
 @export var max_health = 100.0
 @export var attack_damage = 10.0

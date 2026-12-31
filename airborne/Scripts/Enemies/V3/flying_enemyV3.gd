@@ -115,12 +115,14 @@ func _do_chase_hover(_delta):
 		look_at(look_target, Vector3.UP)
 
 func _shoot():
+	attack_started.emit("shoot")
 	can_shoot = false
 	shoot_cooldown_timer.start()
 	shots_fired += 1
 	# PROJECTILE LOGIC - TO BE ADDED LATER
 
 func _start_dive():
+	attack_started.emit("dive")
 	can_dive = false
 	can_shoot = false
 	has_hit_player_this_dive = false

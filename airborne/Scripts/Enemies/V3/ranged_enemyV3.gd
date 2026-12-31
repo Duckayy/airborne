@@ -141,6 +141,7 @@ func _move_to_ideal_range():
 		velocity.z = move_toward(velocity.z, 0, 10 * 0.1)
 
 func _start_telegraph():
+	attack_started.emit("shoot")
 	state = State.TELEGRAPH
 	can_attack = false
 	await get_tree().create_timer(telegraph_time).timeout
