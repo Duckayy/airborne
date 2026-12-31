@@ -1,7 +1,7 @@
 extends BaseEnemy
 
 @export var move_speed = 6.0
-@export var attack_range = 4.0
+@export var attack_range = 1.5
 
 @onready var attack_timer = $AttackTimer
 
